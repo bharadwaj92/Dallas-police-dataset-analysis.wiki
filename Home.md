@@ -1,9 +1,9 @@
-#Steps to run the script: 
+# Steps to run the script: 
              “spark-submit --packages com.databricks:spark-csv_2.10:1.2.0 bigdataproject.py”
 •	This will execute all the necessary scripts in hive, pig and spark.
 •	The answers will the present in unzipped directory with corresponding objective numbers as text files as Objective1.txt for Objective 1 output etc.
 
-#Cleaning the data using Spark Core and Spark SQL:
+# Cleaning the data using Spark Core and Spark SQL:
 •	Created python subprocess commands to put the data into hdfs in a directory bxt160230.
 •	The data set in CSV was loaded into spark as a Spark SQL data frame(df). 
 •	Identified the columns that needs to be removed from the data frame and created an array of un-necessary columns. 
@@ -12,25 +12,25 @@
 •	Replaced the column names of data frames which have spaces and slashes with underscores and empty strings respectively. 
 •	Registered the recent data frame that was generated on above operations as a temporary table called “Incidents1” so that it can be accessed by Hive context for performing analysis. 
 
-#Objective 1: Model a trend line to check the average response time of police per zip code and compare it with average of all the dataset for emergency incidents and identify the zip codes in which better service can be provided.
+# Objective 1: Model a trend line to check the average response time of police per zip code and compare it with average of all the dataset for emergency incidents and identify the zip codes in which better service can be provided.
 •	Created two UDF’s total_seconds and time_delta and registered them in spark to calculate differences in timestamp values and convert them to seconds.
 •	Calculated the response time and resolution time of each incident using the above two created udf’s and the temporary table that was generated above as a new SQL data frame(df3)
 •	Calculated the mean response time per each zipcode and stored it in df4.
 •	Below are the zip codes that have response rate higher than average response time.
 •	Calculated the average response time on the whole dataset and stored it in variable avgresponsetime. 
 
-#Objective 2: Find if there is any correlation between the response time of incident creation and the time for resolution. 
+# Objective 2: Find if there is any correlation between the response time of incident creation and the time for resolution. 
 •	Normalized the response time and resolution times by diving each value with its range. 
 •	Calculated the correlation and found the value to be very less which is -0.00716578980474
 •	This indicates that response time has no significant on resolution times of the incident. 
 ![](https://github.com/bharadwaj92/Dallas-police-dataset-analysis/blob/master/average%20response%20times%20per%20zip.png) 
-#Objective 3: Find a pattern in the data to see if type of location has any relation to drug consumption cases.
+# Objective 3: Find a pattern in the data to see if type of location has any relation to drug consumption cases.
 •	Ran a hive SQL from spark context for total number of drug cases that happened vs type of location.
 •	Below table shows that mostly drug related cases happen on Highways and parking lots. 
 
 ![](https://github.com/bharadwaj92/Dallas-police-dataset-analysis/blob/master/Highdrug%20crime%20rate%20areas.png)
 
-#Objective 4: Find correlation between population density and crime rate per zip-code.
+# Objective 4: Find correlation between population density and crime rate per zip-code.
 •	Downloaded the population density per zip-code data set from internet as csv file and uploaded to HDFS.
 •	Created a local directory /root/bxt160230. 
 •	Created a sub process call with args as query and called hive for exporting the table with necessary columns to csv for further loading as a relation in Pig.
