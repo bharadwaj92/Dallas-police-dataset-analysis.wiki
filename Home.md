@@ -21,7 +21,7 @@
 •	Normalized the response time and resolution times by diving each value with its range. 
 •	Calculated the correlation and found the value to be very less which is -0.00716578980474
 •	This indicates that response time has no significant on resolution times of the incident. 
- 
+![](https://github.com/bharadwaj92/Dallas-police-dataset-analysis/blob/master/average%20response%20times%20per%20zip.png) 
 #Objective 3: Find a pattern in the data to see if type of location has any relation to drug consumption cases.
 •	Ran a hive SQL from spark context for total number of drug cases that happened vs type of location.
 •	Below table shows that mostly drug related cases happen on Highways and parking lots. 
