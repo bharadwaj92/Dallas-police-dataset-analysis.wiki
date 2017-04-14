@@ -10,6 +10,7 @@
 •	Converted all the date and timestamp values which were loaded as string to respective correct data types using spark SQL functions unix_timestamp and casted them to correct datatypes. 
 •	Replaced the column names of data frames which have spaces and slashes with underscores and empty strings respectively. 
 •	Registered the recent data frame that was generated on above operations as a temporary table called “Incidents1” so that it can be accessed by Hive context for performing analysis. 
+
 #Objective 1: Model a trend line to check the average response time of police per zip code and compare it with average of all the dataset for emergency incidents and identify the zip codes in which better service can be provided.
 •	Created two UDF’s total_seconds and time_delta and registered them in spark to calculate differences in timestamp values and convert them to seconds.
 •	Calculated the response time and resolution time of each incident using the above two created udf’s and the temporary table that was generated above as a new SQL data frame(df3)
