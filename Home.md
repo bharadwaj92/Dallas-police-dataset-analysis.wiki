@@ -1,7 +1,7 @@
 # Steps to run the script: 
              “spark-submit --packages com.databricks:spark-csv_2.10:1.2.0 bigdataproject.py”
-•	This will execute all the necessary scripts in hive, pig and spark.
-•	The answers will the present in unzipped directory with corresponding objective numbers as text files as Objective1.txt for Objective 1 output etc.
+This will execute all the necessary scripts in hive, pig and spark.
+The answers will the present in unzipped directory with corresponding objective numbers as text files as Objective1.txt for Objective 1 output etc.
 
 # Cleaning the data using Spark Core and Spark SQL:
 •	Created python subprocess commands to put the data into hdfs in a directory bxt160230.
