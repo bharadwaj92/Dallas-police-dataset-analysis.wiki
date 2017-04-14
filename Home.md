@@ -25,8 +25,7 @@
 #Objective 3: Find a pattern in the data to see if type of location has any relation to drug consumption cases.
 •	Ran a hive SQL from spark context for total number of drug cases that happened vs type of location.
 •	Below table shows that mostly drug related cases happen on Highways and parking lots. 
-	
- 
+![](https://github.com/bharadwaj92/Dallas-police-dataset-analysis/blob/master/Highdrug%20crime%20rate%20areas.png)
 
 #Objective 4: Find correlation between population density and crime rate per zip-code.
 •	Downloaded the population density per zip-code data set from internet as csv file and uploaded to HDFS.
